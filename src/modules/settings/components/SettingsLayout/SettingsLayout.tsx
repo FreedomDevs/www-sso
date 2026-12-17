@@ -11,9 +11,11 @@ import {
   FiSun,
   FiLogOut,
   FiUsers,
+  FiMoon,
 } from 'react-icons/fi';
 
 import styles from './SettingsLayout.module.scss';
+import { useTheme } from '@/core/theme/useTheme';
 
 interface Props {
   children: ReactNode;
@@ -27,6 +29,7 @@ const navigation = [
 
 export function SettingsLayout({ children }: Props) {
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
 
   const handleSwitchAccount = () => {
     // TODO: переход на выбор аккаунта
@@ -48,15 +51,11 @@ export function SettingsLayout({ children }: Props) {
             <button
               type="button"
               className={styles.iconButton}
-              aria-label="Тема оформления"
+              aria-label="Изменить тему оформления"
+              onClick={toggleTheme}
             >
-              <FiSun />
+              {theme === 'dark' ? <FiSun /> : <FiMoon />}
             </button>
-
-            <div className={styles.user}>
-              <div className={styles.userAvatar}>F</div>
-              <span className={styles.userName}>Foksik</span>
-            </div>
           </div>
         </div>
       </header>

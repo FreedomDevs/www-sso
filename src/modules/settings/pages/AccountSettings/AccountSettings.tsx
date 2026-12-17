@@ -223,12 +223,12 @@ export function AccountSettings() {
 
             <dd>{profile.email}</dd>
 
-            <div className={styles.actions}>
-              <button type="button" className={styles.link}>
-                <FiEdit2 />
-                Изменить
-              </button>
-            </div>
+            {/*<div className={styles.actions}>*/}
+            {/*  <button type="button" className={styles.link}>*/}
+            {/*    <FiEdit2 />*/}
+            {/*    Изменить*/}
+            {/*  </button>*/}
+            {/*</div>*/}
           </div>
 
           <div className={styles.row}>

@@ -1,0 +1,29 @@
+
+:root {
+  --theme-transition: 500ms var(--ease-out);
+}
+
+body,
+body * {
+  transition:
+          background-color var(--theme-transition),
+          color var(--theme-transition),
+          border-color var(--theme-transition),
+          box-shadow var(--theme-transition);
+}
+
+/* Background glow */
+body::before,
+body::after {
+  transition: background var(--theme-transition);
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body *,
+  body::before,
+  body::after {
+    transition: none !important;
+  }
+}
