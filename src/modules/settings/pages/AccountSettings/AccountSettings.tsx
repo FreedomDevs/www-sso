@@ -17,6 +17,7 @@ import { LoadingState } from '@/shared/components/ui/LoadingState';
 import { useAccounts } from '@/core/auth/accounts.store';
 import { useProfile } from '../../store/AccountSettings/profile.store';
 import { useNames } from '../../store/AccountSettings/names.store';
+import { ChangeUsernameModal } from '../../components/ChangeUsernameModal/ChangeUsernameModal';
 
 function formatRegistrationDate(iso: string) {
   const date = new Date(iso);
@@ -55,6 +56,8 @@ export function AccountSettings() {
   const refreshNames = useNames((s) => s.refresh);
 
   const refreshStarted = useRef<string | null>(null);
+
+  const [usernameModalOpen, setUsernameModalOpen] = useState(false);
 
   useEffect(() => {
     if (!activeId || profileInitialized) return;
@@ -178,7 +181,11 @@ export function AccountSettings() {
                 История
               </button>
 
-              <button type="button" className={styles.link}>
+              <button
+                type="button"
+                className={styles.link}
+                onClick={() => setUsernameModalOpen(true)}
+              >
                 <FiEdit2 />
                 Изменить
               </button>
@@ -262,6 +269,15 @@ export function AccountSettings() {
           </button>
         </div>
       </section>
+
+      <ChangeUsernameModal
+        open={usernameModalOpen}
+        currentName={profile.name}
+        onClose={() => setUsernameModalOpen(false)}
+        onSubmit={async (username) => {
+          console.log('New username:', username);
+        }}
+      />
     </div>
   );
 }
