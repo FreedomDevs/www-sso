@@ -2,7 +2,7 @@ body::before,
 body::after {
   content: "";
   position: fixed;
-  z-index: -1;
+  z-index: 1;
   width: clamp(24rem, 55vmax, 55rem);
   aspect-ratio: 1;
   border-radius: 50%;

@@ -1,0 +1,212 @@
+// Токены с запасными значениями: компонент работает и без глобальных переменных
+.root {
+  --ls-accent: var(--color-accent, #3b6cf6);
+  --ls-border: var(--color-border, rgba(127, 127, 127, 0.25));
+  --ls-surface: var(--color-surface, transparent);
+  --ls-text: var(--color-text, inherit);
+  --ls-text-secondary: var(--color-text-secondary, rgba(127, 127, 127, 0.9));
+  --ls-radius: var(--radius-lg, 14px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ls-text);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 360px;
+  padding: 16px;
+}
+
+/* ---------- Варианты размещения ---------- */
+
+.block {
+  width: 100%;
+  min-height: 240px;
+}
+
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--color-bg, Canvas);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-bg, Canvas) 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.inline {
+  display: inline-flex;
+  vertical-align: middle;
+
+  .inner {
+    flex-direction: row;
+    gap: 8px;
+    padding: 0;
+    max-width: none;
+  }
+}
+
+/* ---------- Размеры ---------- */
+
+.sm {
+  --ls-size: 18px;
+  --ls-stroke: 5;
+  --ls-title: 13px;
+  --ls-text-size: 12px;
+}
+
+.md {
+  --ls-size: 52px;
+  --ls-stroke: 3.5;
+  --ls-title: 15px;
+  --ls-text-size: 13px;
+}
+
+.lg {
+  --ls-size: 84px;
+  --ls-stroke: 3;
+  --ls-title: 18px;
+  --ls-text-size: 14px;
+}
+
+/* ---------- Спиннер ---------- */
+
+.spinner {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--ls-size);
+  height: var(--ls-size);
+  color: var(--ls-accent);
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: ls-rotate 1.4s linear infinite;
+  }
+}
+
+.track,
+.arc {
+  fill: none;
+  stroke-width: var(--ls-stroke);
+  stroke-linecap: round;
+}
+
+.track {
+  stroke: var(--ls-border);
+}
+
+.arc {
+  stroke: currentColor;
+  stroke-dasharray: 28 72;
+  stroke-dashoffset: 0;
+  animation: ls-dash 1.4s ease-in-out infinite;
+}
+
+/* Режим с прогрессом: дуга статична, вращения нет */
+.determinate {
+  svg {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+
+  .arc {
+    stroke-dasharray: calc(var(--progress) * 1) 100;
+    animation: none;
+    transition: stroke-dasharray 0.3s ease;
+  }
+}
+
+.percent {
+  position: absolute;
+  font-size: calc(var(--ls-size) * 0.24);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ls-text);
+}
+
+/* ---------- Текст ---------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  h2 {
+    margin: 0;
+    font-size: var(--ls-title);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ls-text-secondary);
+    font-size: var(--ls-text-size);
+    line-height: 1.5;
+    animation: ls-fade 0.3s ease;
+  }
+}
+
+.label {
+  font-size: var(--ls-title);
+  color: var(--ls-text-secondary);
+}
+
+/* ---------- Анимации ---------- */
+
+@keyframes ls-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ls-dash {
+  0% {
+    stroke-dasharray: 6 94;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 55 45;
+    stroke-dashoffset: -20;
+  }
+  100% {
+    stroke-dasharray: 6 94;
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes ls-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner svg {
+    animation-duration: 4s;
+  }
+
+  .arc {
+    animation: none;
+    stroke-dasharray: 28 72;
+  }
+
+  .content p {
+    animation: none;
+  }
+}
